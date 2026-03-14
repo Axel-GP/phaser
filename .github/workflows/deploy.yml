@@ -3,7 +3,7 @@ name: Deploy Phaser Game
 on:
   push:
     branches:
-      - main  
+      - [cite_start]main  # Se ejecuta cada vez que haces push a la rama main [cite: 23]
 
 permissions:
   contents: read
@@ -20,22 +20,19 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          [cite_start]node-version: 20  # La versión que aparece en tu captura [cite: 23]
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        [cite_start]run: npm install  # Instala Vite y Phaser [cite: 14, 23]
 
       - name: Build project
-        run: npm run build
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
+        [cite_start]run: npm run build  # Genera la carpeta 'dist' optimizada [cite: 5, 6]
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist' 
+          path: ./dist  # Sube el contenido de la carpeta de salida de Vite
 
       - name: Deploy to GitHub Pages
         id: deployment
